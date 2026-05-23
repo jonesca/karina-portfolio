@@ -731,16 +731,23 @@
 
       const newIndex = ((nextIndex % images.length) + images.length) % images.length;
 
-      // Preload the incoming image so the src-swap is instant
-      const preload = new window.Image();
-      preload.src = images[newIndex].src;
+      // Wait for BOTH the slide-out animation AND the next image to fully load
+      // before swapping src — prevents the "loading again" flash on slow networks
+      const animDone  = new Promise(resolve => setTimeout(resolve, 260));
+      const imgLoaded = new Promise(resolve => {
+        const preload   = new window.Image();
+        preload.onload  = resolve;
+        preload.onerror = resolve;         // don't block on a network error
+        preload.src     = images[newIndex].src;
+        if (preload.complete) resolve();   // already in cache
+      });
 
       // Slide the current image out in the direction of travel
       lbImg.style.transition = 'transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease';
       lbImg.style.transform  = dir > 0 ? 'translateX(-60px)' : 'translateX(60px)';
       lbImg.style.opacity    = '0';
 
-      setTimeout(() => {
+      Promise.all([animDone, imgLoaded]).then(() => {
         // Instantly snap to the incoming side (no transition) then swap src
         lbImg.style.transition = 'none';
         lbImg.style.transform  = dir > 0 ? 'translateX(60px)' : 'translateX(-60px)';
@@ -758,7 +765,7 @@
             setTimeout(() => { isAnimating = false; }, 310);
           });
         });
-      }, 260);
+      });
     }
 
     // Open on item click
