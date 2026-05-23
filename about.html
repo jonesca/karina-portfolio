@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>About — Karina</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Viaoda+Libre&family=Pinyon+Script&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;1,9..40,300&display=swap" rel="stylesheet" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23000'/%3E%3Ctext x='16' y='16' dominant-baseline='central' text-anchor='middle' font-family='Georgia,serif' font-size='20' fill='%23fff'%3EK%3C/text%3E%3C/svg%3E">
+
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    img {
+      max-width: 100%;
+      display: block;
+    }
+
+    :root {
+      --black: #000000;
+      --white: #ffffff;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--black);
+      color: var(--white);
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+    }
+
+    /* ── NAVIGATION ── */
+    nav {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.5rem 3rem;
+    }
+
+    .nav-logo {
+      font-family: 'Viaoda Libre', serif;
+      font-size: 1.4rem;
+      color: var(--white);
+      text-decoration: none;
+      letter-spacing: 0.04em;
+    }
+
+    .nav-links {
+      list-style: none;
+      display: flex;
+      gap: 2.5rem;
+    }
+
+    .nav-links a {
+      color: var(--white);
+      text-decoration: none;
+      font-family: 'DM Sans', sans-serif;
+      font-weight: 300;
+      font-size: 0.85rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      opacity: 0.85;
+      transition: opacity 0.25s ease;
+    }
+
+    .nav-links a:hover {
+      opacity: 1;
+    }
+
+    .nav-links a.active {
+      opacity: 1;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.45);
+      padding-bottom: 2px;
+    }
+
+    /* Hamburger (mobile) */
+    .hamburger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      padding: 4px;
+    }
+
+    .hamburger span {
+      display: block;
+      width: 24px;
+      height: 1px;
+      background: var(--white);
+      transition: transform 0.3s ease, opacity 0.3s ease;
+    }
+
+    body.menu-open {
+      overflow: hidden;
+    }
+
+    /* ── PAGE HEADER ── */
+    .page-header {
+      padding: 11rem 2rem 4rem;
+      text-align: center;
+    }
+
+    .section-eyebrow {
+      font-size: 0.7rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      opacity: 0.45;
+      margin-bottom: 1.2rem;
+    }
+
+    .page-title {
+      font-family: 'Viaoda Libre', serif;
+      font-size: clamp(3.5rem, 9vw, 6.5rem);
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      line-height: 1;
+    }
+
+    /* ── BIO SECTION ── */
+    .bio-section {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 3rem 7rem;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+
+    /* Headshot */
+    .headshot-wrap {
+      display: flex;
+      justify-content: center;
+    }
+
+    .headshot {
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      overflow: hidden;
+      flex-shrink: 0;
+    }
+
+    .headshot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: grayscale(100%) brightness(0.9);
+      display: block;
+    }
+
+    /* Bio text */
+    .bio-text {
+      padding-top: 0.4rem;
+    }
+
+    .bio-name {
+      font-family: 'Viaoda Libre', serif;
+      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
+      font-weight: 400;
+      letter-spacing: 0.03em;
+      margin-bottom: 0.35rem;
+    }
+
+    .bio-role {
+      font-size: 0.72rem;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      opacity: 0.4;
+      margin-bottom: 2rem;
+    }
+
+    .bio-body {
+      font-size: clamp(0.95rem, 1.6vw, 1.05rem);
+      line-height: 1.9;
+      opacity: 0.78;
+    }
+
+    .bio-body p + p {
+      margin-top: 1.4rem;
+    }
+
+    /* ── DIVIDER ── */
+    .divider {
+      width: 1px;
+      height: 60px;
+      background: rgba(255, 255, 255, 0.2);
+      margin: 0 auto 5rem;
+    }
+
+    /* ── TESTIMONIAL ── */
+    .testimonial-section {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 0 3rem 8rem;
+      text-align: center;
+    }
+
+    .testimonial-quote {
+      font-family: 'Pinyon Script', cursive;
+      font-size: clamp(2rem, 5.5vw, 3.6rem);
+      line-height: 1.45;
+      opacity: 0.88;
+      margin-bottom: 2rem;
+    }
+
+    .testimonial-rule {
+      width: 32px;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.3);
+      margin: 0 auto 1.6rem;
+    }
+
+    .testimonial-attribution {
+      font-size: 0.7rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      opacity: 0.38;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      padding: 2.5rem 3rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-name {
+      font-family: 'Viaoda Libre', serif;
+      font-size: 1.2rem;
+      letter-spacing: 0.04em;
+    }
+
+    .footer-copy {
+      font-size: 0.75rem;
+      opacity: 0.35;
+      letter-spacing: 0.08em;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 768px) {
+      nav {
+        padding: 1.2rem 1.5rem;
+      }
+
+      .nav-links {
+        display: flex;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100vh;
+        background: var(--black);
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 3rem;
+        z-index: 99;
+        opacity: 0;
+        visibility: hidden;
+        transform: translateX(100%);
+        transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                    opacity 0.35s ease,
+                    visibility 0s ease 0.55s;
+      }
+
+      .nav-links.open {
+        opacity: 1;
+        visibility: visible;
+        transform: translateX(0);
+        transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1),
+                    opacity 0.35s ease,
+                    visibility 0s ease 0s;
+      }
+
+      .nav-links a {
+        font-size: 1.1rem;
+        letter-spacing: 0.2em;
+      }
+
+      .hamburger {
+        display: flex;
+        z-index: 101;
+      }
+
+      .hamburger.active span:nth-child(1) {
+        transform: translateY(6px) rotate(45deg);
+      }
+
+      .hamburger.active span:nth-child(2) {
+        opacity: 0;
+      }
+
+      .hamburger.active span:nth-child(3) {
+        transform: translateY(-6px) rotate(-45deg);
+      }
+
+      .page-header {
+        padding: 8rem 1.5rem 3rem;
+      }
+
+      .bio-section {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 2.5rem;
+        padding: 0 1.5rem 5rem;
+      }
+
+      .headshot-wrap {
+        justify-content: center;
+      }
+
+      .headshot {
+        width: 220px;
+        height: 220px;
+      }
+
+      .bio-text {
+        width: 100%;
+        padding-top: 0;
+        text-align: center;
+      }
+
+      .testimonial-section {
+        padding: 0 1.5rem 6rem;
+      }
+
+      footer {
+        flex-direction: column;
+        text-align: center;
+        padding: 2rem 1.5rem;
+      }
+    }
+
+    /* ── SCROLL ANIMATIONS ── */
+    .animate {
+      opacity: 0;
+      transform: translateY(22px);
+      transition: opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .animate.in-view {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .animate { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* ── SCROLL TO TOP ── */
+    .scroll-top {
+      position: fixed;
+      bottom: 2rem;
+      right: 2rem;
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--white);
+      color: var(--black);
+      border: none;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(8px);
+      transition: opacity 0.32s ease, visibility 0.32s ease,
+                  transform 0.32s ease, background 0.25s ease;
+      z-index: 200;
+    }
+
+    .scroll-top.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+    }
+
+    .scroll-top:hover {
+      background: rgba(255, 255, 255, 0.82);
+    }
+
+    .scroll-top svg {
+      width: 16px;
+      height: 16px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAVIGATION -->
+  <nav>
+    <a href="index.html" class="nav-logo">K</a>
+    <button class="hamburger" id="hamburger" aria-label="Toggle menu">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="gallery.html">Gallery</a></li>
+      <li><a href="about.html" class="active">About</a></li>
+      <li><a href="contact.html">Contact</a></li>
+    </ul>
+  </nav>
+
+  <!-- PAGE HEADER -->
+  <header class="page-header">
+    <p class="section-eyebrow animate">The Photographer</p>
+    <h1 class="page-title animate" data-delay="80">About</h1>
+  </header>
+
+  <!-- BIO -->
+  <section class="bio-section">
+
+    <div class="headshot-wrap">
+      <div class="headshot">
+        <img
+          src="https://picsum.photos/seed/karina-portrait/560/560"
+          alt="Portrait of Karina"
+        />
+      </div>
+    </div>
+
+    <div class="bio-text">
+      <h2 class="bio-name animate">Karina</h2>
+      <p class="bio-role animate" data-delay="100">Wedding Photographer &nbsp;·&nbsp; Est. 2014</p>
+      <div class="bio-body animate" data-delay="200">
+        <p>
+          I came to wedding photography the way most people come to the things that matter — sideways,
+          and all at once. A borrowed camera at a friend's elopement in the Dolomites, the light
+          breaking low through the trees, and two people so absorbed in each other they never
+          noticed me at all. That invisibility became my practice. I have spent over a decade
+          learning how to disappear into a room and let the real moments surface on their own.
+        </p>
+        <p>
+          I work in natural light whenever possible, and I am drawn to the in-between:
+          the exhale before the vows, the laugh that breaks through the tears, the quiet
+          moment at the end of the evening when everything has been said. My couples tend
+          to be people who care more about feeling than formality — who want photographs
+          that remind them not just of how the day looked, but of how it felt to be alive
+          inside it. If that sounds like you, I would love to hear your story.
+        </p>
+      </div>
+    </div>
+
+  </section>
+
+  <div class="divider"></div>
+
+  <!-- TESTIMONIAL -->
+  <section class="testimonial-section">
+    <blockquote class="testimonial-quote animate">
+      &ldquo;Karina has a gift for finding beauty in the quiet corners of a day.
+      Our photographs do not feel posed or performed — they feel like memory.&rdquo;
+    </blockquote>
+    <div class="testimonial-rule"></div>
+    <p class="testimonial-attribution animate" data-delay="150">Sofia &amp; Matteo &nbsp;·&nbsp; Tuscany, 2025</p>
+  </section>
+
+  <!-- FOOTER -->
+  <footer id="contact">
+    <span class="footer-name">Karina</span>
+    <span class="footer-copy">&copy; 2026 &nbsp;·&nbsp; All rights reserved</span>
+  </footer>
+
+  <!-- SCROLL TO TOP -->
+  <button class="scroll-top" id="scroll-top" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+      <polyline points="18 15 12 9 6 15"></polyline>
+    </svg>
+  </button>
+
+  <script>
+    const hamburger = document.getElementById('hamburger');
+    const navLinks  = document.getElementById('nav-links');
+
+    hamburger.addEventListener('click', () => {
+      const isOpen = navLinks.classList.toggle('open');
+      hamburger.classList.toggle('active');
+      hamburger.setAttribute('aria-expanded', isOpen);
+      document.body.classList.toggle('menu-open', isOpen);
+    });
+
+    navLinks.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        hamburger.classList.remove('active');
+        navLinks.classList.remove('open');
+        hamburger.setAttribute('aria-expanded', 'false');
+        document.body.classList.remove('menu-open');
+      });
+    });
+
+    // ── Scroll animations ──
+    (function () {
+      const animEls = document.querySelectorAll('.animate');
+      animEls.forEach(el => {
+        if (el.dataset.delay) el.style.transitionDelay = el.dataset.delay + 'ms';
+      });
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        animEls.forEach(el => el.classList.add('in-view'));
+        return;
+      }
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('in-view');
+            io.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+      animEls.forEach(el => io.observe(el));
+    }());
+
+    // ── Scroll to top ──
+    const scrollTopBtn = document.getElementById('scroll-top');
+    window.addEventListener('scroll', () => {
+      scrollTopBtn.classList.toggle('visible', window.scrollY > 400);
+    }, { passive: true });
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
