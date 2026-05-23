@@ -219,7 +219,6 @@
       height: auto;
       object-fit: contain;
       filter: grayscale(100%);
-      transition: opacity 0.22s ease;
       display: block;
       user-select: none;
     }
@@ -702,39 +701,64 @@
 
     function openLightbox(index) {
       currentIndex = index;
-      lbImg.style.opacity = '0';
+      lbImg.style.transition = 'none';
+      lbImg.style.transform  = 'translateX(0)';
+      lbImg.style.opacity    = '0';
       lightbox.classList.add('active');
       document.body.style.overflow = 'hidden';
 
-      // Set src, then fade in on next frame so CSS transition fires
       requestAnimationFrame(() => {
         setImage(images[currentIndex].src, images[currentIndex].alt);
         requestAnimationFrame(() => {
-          lbImg.style.opacity = '1';
+          lbImg.style.transition = 'opacity 0.22s ease';
+          lbImg.style.opacity    = '1';
         });
       });
     }
 
     function closeLightbox() {
-      lbImg.style.opacity = '0';
+      lbImg.style.transition = 'opacity 0.22s ease';
+      lbImg.style.opacity    = '0';
       lightbox.classList.remove('active');
       document.body.style.overflow = '';
       // Clear src after overlay fades out
       setTimeout(() => { lbImg.src = ''; }, 400);
     }
 
-    function navigateTo(nextIndex) {
+    function navigateTo(nextIndex, dir) {
       if (isAnimating) return;
       isAnimating = true;
 
-      lbImg.style.opacity = '0';
+      const newIndex = ((nextIndex % images.length) + images.length) % images.length;
+
+      // Preload the incoming image so the src-swap is instant
+      const preload = new window.Image();
+      preload.src = images[newIndex].src;
+
+      // Slide the current image out in the direction of travel
+      lbImg.style.transition = 'transform 0.25s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease';
+      lbImg.style.transform  = dir > 0 ? 'translateX(-60px)' : 'translateX(60px)';
+      lbImg.style.opacity    = '0';
 
       setTimeout(() => {
-        currentIndex = ((nextIndex % images.length) + images.length) % images.length;
-        setImage(images[currentIndex].src, images[currentIndex].alt);
-        lbImg.style.opacity = '1';
-        isAnimating = false;
-      }, 230);
+        // Instantly snap to the incoming side (no transition) then swap src
+        lbImg.style.transition = 'none';
+        lbImg.style.transform  = dir > 0 ? 'translateX(60px)' : 'translateX(-60px)';
+        lbImg.style.opacity    = '0';
+        currentIndex = newIndex;
+        lbImg.src = images[currentIndex].src;
+        lbImg.alt = images[currentIndex].alt;
+
+        // Slide the new image into centre
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            lbImg.style.transition = 'transform 0.3s cubic-bezier(0.25, 0.46, 0.45, 0.94), opacity 0.3s ease';
+            lbImg.style.transform  = 'translateX(0)';
+            lbImg.style.opacity    = '1';
+            setTimeout(() => { isAnimating = false; }, 310);
+          });
+        });
+      }, 260);
     }
 
     // Open on item click
@@ -744,8 +768,8 @@
 
     // Controls
     lbClose.addEventListener('click', closeLightbox);
-    lbPrev.addEventListener('click',  () => navigateTo(currentIndex - 1));
-    lbNext.addEventListener('click',  () => navigateTo(currentIndex + 1));
+    lbPrev.addEventListener('click',  () => navigateTo(currentIndex - 1, -1));
+    lbNext.addEventListener('click',  () => navigateTo(currentIndex + 1,  1));
 
     // Click backdrop to close
     lightbox.addEventListener('click', e => {
@@ -757,8 +781,8 @@
       if (!lightbox.classList.contains('active')) return;
       switch (e.key) {
         case 'Escape':     closeLightbox();                     break;
-        case 'ArrowLeft':  navigateTo(currentIndex - 1);        break;
-        case 'ArrowRight': navigateTo(currentIndex + 1);        break;
+        case 'ArrowLeft':  navigateTo(currentIndex - 1, -1);    break;
+        case 'ArrowRight': navigateTo(currentIndex + 1,  1);    break;
       }
     });
 
